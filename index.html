@@ -66,7 +66,7 @@ const limpa=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/
 // o aparelho lembra a chave já calculada, não a senha
 const gaveta=(modo,faz)=>new Promise((ok,nao)=>{const r=indexedDB.open('dtm-porta',1);r.onupgradeneeded=()=>r.result.createObjectStore('chave');r.onerror=()=>nao(r.error);r.onsuccess=()=>{const t=r.result.transaction('chave',modo),q=faz(t.objectStore('chave'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onabort=t.onerror=()=>nao(t.error)}});
 let pacote;
-const baixa=async()=>{if(!pacote){const r=await fetch('aplicativo.bin?v=9900cd25fd10');if(!r.ok)throw new Error('baixar');pacote=new Uint8Array(await r.arrayBuffer())}return pacote};
+const baixa=async()=>{if(!pacote){const r=await fetch('aplicativo.bin?v=7189bd446f18');if(!r.ok)throw new Error('baixar');pacote=new Uint8Array(await r.arrayBuffer())}return pacote};
 const nome=p=>[...p.subarray(0,16)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const decifra=async(p,chave)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:p.subarray(16,28)},chave,p.subarray(28)));
 const entra=async html=>{await Promise.race([guarda,new Promise(r=>setTimeout(r,1500))]);document.open();document.write(html);document.close()};
